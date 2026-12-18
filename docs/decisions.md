@@ -92,3 +92,21 @@ the full run. Otherwise fix only bugs (failed calls, parsing), never rules, and 
 holdout untouched until that is done.
 **Settings.** Claude Haiku 5.5, max_tokens 16,000, no sampling parameters (the model does not
 take them), up to 15,000 characters of body text plus photo captions.
+
+## 13. Revised schedule after the fall term (2026-12-17)
+**Decision.** Paused Nov 17 to Dec 16 for the end of term. The new finish date is Jan 10, 2027,
+at about 12 hours a week alongside internship applications. The label checkpoint moves to Dec 21.
+**Cost.** Optional extras (second labeler, second news source, rainfall feature) stay dropped.
+The independent-agreement mini-test (decision #9) is dropped unless the project finishes early.
+
+## 14. Measuring extraction precision on the full run (2026-12-17)
+**Finding.** The holdout holds only 2 event articles, so its score (F1 0.4) cannot estimate
+precision or recall with confidence, and the dev score (F1 0.903) is optimistic because dev
+was used to write the prompt and to correct labels.
+**Decision.** After the full run, hand-check a random sample of 40 extracted events (fixed
+seed) against their articles using the codebook, and report the audited precision with a 95%
+interval as the main measure of label quality. Audit results are never used to change the
+prompt. Confirmed false events found in the audit are removed from the training labels, and
+the README reports both the audited precision and that removal.
+**Limitation.** The audit measures precision only. Recall is reported from the dev and
+holdout scores and the keyword-filter estimate.
