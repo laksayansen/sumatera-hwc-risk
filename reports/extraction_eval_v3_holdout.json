@@ -1,0 +1,26 @@
+{
+  "prompt_version": "v3",
+  "split": "holdout",
+  "n_articles": 20,
+  "n_gold_events_articles": 2,
+  "n_failed": 0,
+  "tp": 1,
+  "fp": 2,
+  "fn": 1,
+  "tn": 16,
+  "precision": 0.333,
+  "recall": 0.5,
+  "f1": 0.4,
+  "field_accuracy_on_tp": {
+    "event_type": 1.0,
+    "species": 1.0,
+    "kabupaten": 1.0,
+    "province": 1.0,
+    "month": 1.0,
+    "n_events": 0.0
+  },
+  "keyword_filter_recall_est": 1.0,
+  "tokens_in": 122133,
+  "tokens_out": 11535,
+  "cost_usd": 0.018
+}
