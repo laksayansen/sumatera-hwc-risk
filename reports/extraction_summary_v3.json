@@ -1,0 +1,66 @@
+{
+  "prompt_version": "v3",
+  "candidates": 1851,
+  "extracted": 1851,
+  "failed": 0,
+  "not_yet_extracted": 0,
+  "articles_with_events": 247,
+  "events_in_scope": 414,
+  "events_dropped_by_scope": {
+    "outside_sumatra": 1
+  },
+  "aggregate_only_articles": 175,
+  "death_unknown_listed": 161,
+  "events_without_kabupaten": 7,
+  "events_outside_2015_2025": 9,
+  "by_province": {
+    "aceh": 116,
+    "sumaterautara": 72,
+    "sumaterabarat": 64,
+    "sumateraselatan": 56,
+    "riau": 47,
+    "jambi": 32,
+    "lampung": 13,
+    "bengkulu": 11,
+    "bangkabelitung": 2,
+    "kepulauanriau": 1
+  },
+  "by_species": {
+    "tiger": 250,
+    "elephant": 131,
+    "crocodile": 17,
+    "sun_bear": 16
+  },
+  "by_event_type": {
+    "animal_harmed": 141,
+    "human_attack": 107,
+    "incursion_response": 90,
+    "livestock": 50,
+    "property_damage": 17,
+    "crop_damage": 9
+  },
+  "by_year": {
+    "1982": 2,
+    "1992": 2,
+    "2014": 5,
+    "2015": 28,
+    "2016": 26,
+    "2017": 30,
+    "2018": 36,
+    "2019": 46,
+    "2020": 51,
+    "2021": 36,
+    "2022": 59,
+    "2023": 37,
+    "2024": 38,
+    "2025": 18
+  },
+  "by_date_precision": {
+    "day": 294,
+    "month": 108,
+    "publication": 12
+  },
+  "tokens_in": 11915245,
+  "tokens_out": 864228,
+  "cost_usd": 1.624
+}

@@ -40,7 +40,7 @@
 - Note. Dev labels (100 articles) were finalized after reading the second reader's review, so the 100% is_event agreement is post-adjudication, not independent inter-rater agreement
 - Done. Labeled the 20 `fresh holdout articles alone, without the second reader
 
-## 2026-11-10 (3 hours)
+## 2026-11-16 (3 h)
 - Done. Rewrote the extraction prompt to follow codebook v3 (four species, Sumatra only, species-place-date test, physical-evidence, trade-motive, snare, multi-month, and response-action rules), raised the text limit to 15,000 characters, and restricted gold runs to the dev split so the holdout stays unseen (prompt v1)
 - Done. Updated evaluate_extraction.py to apply the same scope as the labels, report field accuracy for event type and event count, track token cost, and write a detailed error file
 
@@ -66,3 +66,17 @@
 - Note. The remaining v2 count mismatches (Solok Selatan January 2016 bears, Tebo herd on consecutive nights) fall in the same regency-month as the gold events, so they do not change the panel target
 - Done. Prompt v3 raises max_tokens to 16,000, revises the infrastructure rule, and ends with a self-check that no death_unknown animal and nothing excluded in the notes appears in events. Added --tag to store a second run separately and compare_runs.py to measure run-to-run agreement
 - Decision. v3 is the final prompt, with the rule for using it on the holdout written and committed before running it (decisions.md #12)
+
+- Data. Prompt v3 on dev scored precision 0.824, recall 1.0, F1 0.903 (14 TP, 3 FP, 0 FN, 83 TN), with no failed extractions, at a cost of US$0.09. The 16,000-token limit fixed Tesso Nilo, so every dev event article was found. Field accuracy on true positives was 1.0 for event type, species, regency, province, and month
+- Data. A second v3 run (v3-r2) scored precision 0.778, recall 1.0, F1 0.875 (14 TP, 4 FP). The two runs agreed on whether an article had an event for 99 of 100 articles and produced identical regency-month cells for 98 of 100
+- Note. Most v3 false positives repeat across both runs, so they are systematic, not random. The model turned an ongoing BBKSDA response to an undated sun bear attack in Mandailing Natal into an event dated to the publication date (Batang Gadis), took the regency for a Kerumutan encounter from a photo caption giving the reserve's location, and counted the Langkat 2017 elephant article as an event because of a snared calf. In one run only, it kept the Leuser tiger as animal_harmed although its own notes say the tiger was killed to be sold, which breaks the trade-motive rule
+- Note. Two count mismatches change panel cells. The Solok Selatan January 2016 bears were dropped in one run and kept in the other, and the model dropped the Pasaman January 2024 livestock kill by applying the uncertain-attacker rule, written for human victims, to livestock
+- Decision. v3 met the rule committed before the run (no failed extractions and dev F1 of at least 0.85), so prompt changes stop here and the holdout is scored once with v3 (decisions.md #12). Known error patterns go in the README instead of being tuned away
+
+## 2026-12-17 (3 h)
+- Note. Paused from 2026-11-17 to 2026-12-16 for the end of the fall term. Revised the schedule to finish by 2027-01-10 (decisions.md #13)
+- Data. Scored the 20-article holdout once with prompt v3: precision 0.333, recall 0.5, F1 0.4 (1 TP, 2 FP, 1 FN, 16 TN), no failed extractions, US$0.02. The holdout holds only 2 event articles, so the 95% intervals are very wide (precision about 0.06 to 0.79, recall about 0.09 to 0.91) and the score says little either way
+- Note. The 20 holdout articles were already in the extraction cache under v3 from an earlier run, so no new extraction was needed. Nothing in src/ or labels/ has changed since commit 8c685bb, which recorded v3 and the holdout rule before any v3 result, so these are valid v3 extractions
+- Note. The dev score (F1 0.903) is optimistic because dev was used to write the prompt and to correct labels, and the holdout is too small to correct for that. The false-alarm rate was 3 of 86 non-events on dev and 2 of 18 on the holdout
+- Decision. Following decision #12, the holdout result changes nothing: no prompt changes and no holdout label changes, and v3 is used for the full run. Extraction precision will be measured on a random audit of the full run instead (decisions.md #14)
+- Done. Ran prompt v3 on all 1,851 candidate articles in under an hour, then retried failures. Added summarize_extraction.py to report coverage and in-scope events (reports/extraction_summary_v3.json)
