@@ -83,3 +83,9 @@
 - Data. Prompt v3 extracted all 1,851 candidate articles with no failures, at a cost of US$1.62. 247 articles (13%) describe at least one in-scope event, for 414 events in total, and the scope filter removed 1 event outside Sumatra. 175 articles were statistics-only and 161 deaths with unknown cause were set aside as death_unknown
 - Data. Events by species: tiger 250, elephant 131, crocodile 17, sun bear 16. By province: Aceh 116, Sumatera Utara 72, Sumatera Barat 64, Sumatera Selatan 56, Riau 47, Jambi 32, Lampung 13, Bengkulu 11, Bangka Belitung 2, Kepulauan Riau 1. 7 events have no regency and 9 are dated before 2015
 - Note. Bengkulu has only 11 events, so it stays the case study for the map and write-up while the model learns from all of Sumatra. 2025 has 18 events from 272 articles, fewer than most years with a similar article count, so under-reporting in the final test year is a risk to watch
+
+## 2026-12-27
+- Data. Name matching placed 404 of 414 events in a GADM regency. The other 10 (9 distinct place names) had no regency in the extraction or named one missing from GADM 4.1
+- Fix. Mapped the 9 place names by hand in labels/geocode_manual.csv, with a reason for each, using parent regencies where GADM has no newer one (decisions.md #16)
+- Note. Two of the 153 GADM units in Sumatra are lakes (Danau and Lake Toba), so the panel will use 151
+- Note. The 10 hand-mapped events were checked one by one. Two are the 1982 Air Sugihan elephant drive, which the model split into November and December, and both fall outside the 2015 to 2025 window

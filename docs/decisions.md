@@ -110,3 +110,18 @@ prompt. Confirmed false events found in the audit are removed from the training 
 the README reports both the audited precision and that removal.
 **Limitation.** The audit measures precision only. Recall is reported from the dev and
 holdout scores and the keyword-filter estimate.
+
+## 15. Label checkpoint rule (2026-12-27)
+**Rule.** Count regency-months from 2015 to 2025 with at least one event. With 250 or more, model
+at regency-month level. With 120 to 249, switch the panel to regency-quarters. Under 120, pivot
+to the fallback project.
+**Timing.** The rule was committed in src/label/checkpoint.py on 2026-12-17 (4f7cad5) and is
+written up here before the checkpoint is run.
+
+## 16. Regency boundaries and hand-geocoded events (2026-12-27)
+**Decision.** Use GADM 4.1 regencies. Events in regencies missing from GADM go to the parent
+regency (Musi Rawas Utara to Musi Rawas, Pesisir Barat to Lampung Barat). Events with no regency
+in the extraction are placed by their kecamatan, desa, or plantation district.
+**Exclusion.** GADM lists Danau (IDN.30.3_1) and Lake Toba (IDN.32.14_1) as level-2 units. They
+are treated as lakes and left out of the panel, which leaves 151 units.
+**Limitation.** Conflict in a split-off regency is counted under its parent.
