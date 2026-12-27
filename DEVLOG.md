@@ -89,3 +89,6 @@
 - Fix. Mapped the 9 place names by hand in labels/geocode_manual.csv, with a reason for each, using parent regencies where GADM has no newer one (decisions.md #16)
 - Note. Two of the 153 GADM units in Sumatra are lakes (Danau and Lake Toba), so the panel will use 151
 - Note. The 10 hand-mapped events were checked one by one. Two are the 1982 Air Sugihan elephant drive, which the model split into November and December, and both fall outside the 2015 to 2025 window
+- Data. Deduplication merged 414 events into 247, of which 239 fall in 2015 to 2025 (tiger 130, elephant 84, sun bear 14, crocodile 11)
+- Decision. The checkpoint found 235 positive regency-months, so the panel switches to regency-quarters with 203 positives (decisions.md #17)
+- Done. Added make_audit_sample.py and score_audit.py for the precision audit, with the scoring rule written before the sample was drawn (decisions.md #18)
