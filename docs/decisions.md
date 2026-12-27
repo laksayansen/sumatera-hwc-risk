@@ -125,3 +125,18 @@ in the extraction are placed by their kecamatan, desa, or plantation district.
 **Exclusion.** GADM lists Danau (IDN.30.3_1) and Lake Toba (IDN.32.14_1) as level-2 units. They
 are treated as lakes and left out of the panel, which leaves 151 units.
 **Limitation.** Conflict in a split-off regency is counted under its parent.
+
+## 17. Checkpoint result, panel switches to quarters (2026-12-27)
+**Result.** 239 unique events from 2015 to 2025 give 235 positive regency-months and 203 positive
+regency-quarters, in 63 regencies.
+**Decision.** Following decision #15, the panel is regency by quarter, with 151 regencies and 44
+quarters (6,644 rows, 3.1% positive). The monthly count was 15 short of the threshold, and the
+rule is applied as written.
+**Limitation.** 2024 and 2025 hold 31 events, so test metrics are reported with intervals.
+Bengkulu has 9 events and is a case study, not a separate evaluation.
+
+## 18. How the precision audit is scored (2026-12-27)
+**Rule, written before the sample is drawn.** Sample 40 geocoded events dated 2015 to 2025 with
+seed 42. An event is correct when the article, read against codebook v4, describes an in-scope
+event with the right species, regency, and quarter. A wrong event type is noted but does not
+count as an error, because the target is any event.

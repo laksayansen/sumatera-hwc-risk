@@ -1,0 +1,42 @@
+{
+  "unique_events_all_years": 247,
+  "unique_events_2015_2025": 239,
+  "positive_regency_months": 235,
+  "positive_regency_quarters": 203,
+  "regencies_with_events": 63,
+  "decision": "go: switch to regency-quarter",
+  "bengkulu_events": 9,
+  "bengkulu_positive_regency_months": 9,
+  "by_province": {
+    "Aceh": 55,
+    "Sumatera Barat": 42,
+    "Sumatera Utara": 40,
+    "Riau": 33,
+    "Jambi": 23,
+    "Sumatera Selatan": 22,
+    "Lampung": 12,
+    "Bengkulu": 9,
+    "Bangka Belitung": 2,
+    "Kepulauan Riau": 1
+  },
+  "by_species": {
+    "tiger": 130,
+    "elephant": 84,
+    "sun_bear": 14,
+    "crocodile": 11
+  },
+  "by_year": {
+    "2015": 16,
+    "2016": 13,
+    "2017": 21,
+    "2018": 21,
+    "2019": 21,
+    "2020": 31,
+    "2021": 24,
+    "2022": 33,
+    "2023": 28,
+    "2024": 21,
+    "2025": 10
+  },
+  "articles_per_event": 1.53
+}
