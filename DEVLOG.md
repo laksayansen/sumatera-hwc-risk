@@ -113,3 +113,6 @@
 - Data. SHAP shows the model relies most on tree cover in 2000, the share of land within 10 km of protected areas, fires in the past year, and regency size. Conflict history holds 8% of the total
 - Note. All 5 crocodile events in the test years ranked 50th or lower out of 151. The features describe forests, not rivers or coasts
 - Done. Modeling is complete. Next are the dashboard, README, and write-up
+
+- Done. Rewrote the README around the dataset, the test result, and the limitations
+- Fix. Removed the model's free-text notes from the extraction error reports, because a few named victims from the articles. Also removed them from the Git history, which changed commit ids but not commit dates, messages, or any result
