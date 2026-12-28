@@ -170,3 +170,18 @@ designation. International labels are left out because they mostly repeat nation
 biosphere reserves add large zones where people live and farm.
 **Limitation.** Protected areas are treated as fixed over the whole period. The forest figures
 are today's version of past years, which may differ from what was published at the time.
+
+## 22. Modeling plan (2026-12-27)
+**Written before any model was run on the real target.**
+**Validation.** Predict each year from 2019 to 2023 using only earlier years. The headline metric
+is PR-AUC averaged over the five years, with recall at 10 and 20 regencies per quarter beside it.
+One validation year has too few events (18 positives in 2023) to choose a model reliably.
+**Candidates.** Logistic regression, and LightGBM with 7 or 15 leaves and 100 or 300 rounds. The
+baseline ranks regencies by their past event rate.
+**Rule.** The candidate with the highest mean PR-AUC is chosen, even if it does not beat the
+baseline. No further tuning. The chosen model is also run with history features only and with
+environment features only, to show what each group adds. These runs do not affect the choice.
+**Test.** The chosen model is refit on 2015 to 2023 and scored once on 2024 to 2025, with 95%
+intervals from resampling whole regencies, including the difference from the baseline.
+**Limitation.** The test years hold 26 positive regency-quarters, so the intervals will be wide.
+Recent events may still be unreported, which affects 2025 most.
