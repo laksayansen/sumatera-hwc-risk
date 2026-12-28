@@ -115,7 +115,7 @@ holdout scores and the keyword-filter estimate.
 **Rule.** Count regency-months from 2015 to 2025 with at least one event. With 250 or more, model
 at regency-month level. With 120 to 249, switch the panel to regency-quarters. Under 120, pivot
 to the fallback project.
-**Timing.** The rule was committed in src/label/checkpoint.py on 2026-12-17 (4f7cad5) and is
+**Timing.** The rule was committed in src/label/checkpoint.py on 2026-12-17 (9be3d0e) and is
 written up here before the checkpoint is run.
 
 ## 16. Regency boundaries and hand-geocoded events (2026-12-27)

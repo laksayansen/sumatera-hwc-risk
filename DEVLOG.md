@@ -76,7 +76,7 @@
 ## 2026-12-17 (3 h)
 - Note. Paused from 2026-11-17 to 2026-12-16 for the end of the fall term. Revised the schedule to finish by 2027-01-10 (decisions.md #13)
 - Data. Scored the 20-article holdout once with prompt v3: precision 0.333, recall 0.5, F1 0.4 (1 TP, 2 FP, 1 FN, 16 TN), no failed extractions, US$0.02. The holdout holds only 2 event articles, so the 95% intervals are very wide (precision about 0.06 to 0.79, recall about 0.09 to 0.91) and the score says little either way
-- Note. The 20 holdout articles were already in the extraction cache under v3 from an earlier run, so no new extraction was needed. Nothing in src/ or labels/ has changed since commit 8c685bb, which recorded v3 and the holdout rule before any v3 result, so these are valid v3 extractions
+- Note. The 20 holdout articles were already in the extraction cache under v3 from an earlier run, so no new extraction was needed. Nothing in src/ or labels/ has changed since commit f8b258a, which recorded v3 and the holdout rule before any v3 result, so these are valid v3 extractions
 - Note. The dev score (F1 0.903) is optimistic because dev was used to write the prompt and to correct labels, and the holdout is too small to correct for that. The false-alarm rate was 3 of 86 non-events on dev and 2 of 18 on the holdout
 - Decision. Following decision #12, the holdout result changes nothing: no prompt changes and no holdout label changes, and v3 is used for the full run. Extraction precision will be measured on a random audit of the full run instead (decisions.md #14)
 - Done. Ran prompt v3 on all 1,851 candidate articles in under an hour, then retried failures. Added summarize_extraction.py to report coverage and in-scope events (reports/extraction_summary_v3.json)
