@@ -4,13 +4,48 @@ Two extracted events are the same incident when they share regency and species a
 14 days of each other. An event known only to the month (dated the 1st) is merged into an event
 of the same regency and species in that calendar month, if there is one.
 
+Reports marked wrong in the hand audit (labels/audit_results.csv) are removed first. Any other
+report of the same regency and species within 14 days is printed, because it may describe the
+same out-of-scope incident. Reports checked and rejected that way are listed in
+labels/excluded_reports.csv and removed too.
+
   python src/label/dedup.py
 """
+from pathlib import Path
+
 import pandas as pd
 
 WINDOW_DAYS = 14
 IN, OUT = "data/interim/events_geocoded.csv", "data/processed/events.csv"
 PRECISION_RANK = {"day": 0, "publication": 1, "month": 2}
+AUDIT = Path("labels/audit_results.csv")
+EXCLUDED = Path("labels/excluded_reports.csv")
+AUDIT_KEY = ["url", "event_type", "species", "NAME_2", "incident_date"]
+
+
+def drop_audited(events: pd.DataFrame) -> pd.DataFrame:
+    if not AUDIT.exists():
+        return events
+    audit = pd.read_csv(AUDIT, dtype={"incident_date": str})
+    wrong = audit[~audit["correct"].astype(bool)]
+    is_wrong = pd.MultiIndex.from_frame(events[AUDIT_KEY]).isin(pd.MultiIndex.from_frame(wrong[AUDIT_KEY]))
+    kept = events[~is_wrong]
+    print(f"Removed {is_wrong.sum()} reports for {len(wrong)} events marked wrong in the audit")
+    if EXCLUDED.exists():
+        ex_key = ["url", "species", "NAME_2"]
+        ex = pd.MultiIndex.from_frame(pd.read_csv(EXCLUDED)[ex_key])
+        out = pd.MultiIndex.from_frame(kept[ex_key]).isin(ex)
+        kept = kept[~out]
+        print(f"Removed {out.sum()} more reports listed in {EXCLUDED}")
+    dates = pd.to_datetime(kept["incident_date"], errors="coerce")
+    for _, w in wrong.iterrows():
+        near = kept[(kept["species"] == w["species"]) & (kept["NAME_2"] == w["NAME_2"])
+                    & ((dates - pd.Timestamp(w["incident_date"])).abs().dt.days <= WINDOW_DAYS)]
+        print(f"\n{w['audit_id']}: {len(near)} other reports nearby in time and place")
+        for _, r in near.iterrows():
+            print(f"  {r['incident_date']} {r['event_type']} {r['url']}\n    {r['evidence']}")
+    print()
+    return kept
 
 
 def dedup(events: pd.DataFrame, window_days: int = WINDOW_DAYS) -> pd.DataFrame:
@@ -58,6 +93,7 @@ def dedup(events: pd.DataFrame, window_days: int = WINDOW_DAYS) -> pd.DataFrame:
 
 if __name__ == "__main__":
     raw = pd.read_csv(IN)
+    raw = drop_audited(raw)
     out = dedup(raw)
     out.to_csv(OUT, index=False)
     print(f"{len(raw)} geocoded events -> {len(out)} unique events, written to {OUT}")

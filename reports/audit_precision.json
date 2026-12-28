@@ -1,0 +1,16 @@
+{
+  "n": 40,
+  "correct": 38,
+  "precision": 0.95,
+  "ci95": [
+    0.835,
+    0.986
+  ],
+  "is_event_only": 0.95,
+  "failed_checks": {
+    "is_event": 2,
+    "species_ok": 0,
+    "regency_ok": 0,
+    "quarter_ok": 0
+  }
+}
