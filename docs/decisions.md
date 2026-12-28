@@ -140,3 +140,33 @@ Bengkulu has 9 events and is a case study, not a separate evaluation.
 seed 42. An event is correct when the article, read against codebook v4, describes an in-scope
 event with the right species, regency, and quarter. A wrong event type is noted but does not
 count as an error, because the target is any event.
+
+## 19. Audit result and removals (2026-12-27)
+**Result.** 38 of 40 sampled events were correct, a precision of 0.95 (95% Wilson interval 0.835
+to 0.986). Both errors were elephant snare reports whose articles do not place the snaring on a
+farm or link it to conflict. Species, regency, and quarter were right for all 38 real events.
+**Decision.** Remove both reports. The Aceh Timur incident (A07) is removed entirely, because its
+only other article has the same problem (labels/excluded_reports.csv). The Langkat incident (A05)
+stays, because a 2025 article places the snaring inside an oil palm plantation.
+**Effect.** 246 unique events, 234 positive regency-months, and 202 positive regency-quarters.
+The checkpoint decision (#17) does not change.
+**Limitation.** One person did the audit, with an AI assistant helping to apply the codebook to
+six rows (A04, A05, A07, A20, A27, A32). A32 was borderline. Only sampled events were checked, so
+similar errors remain in the rest of the data. The audit measures precision, not recall.
+
+## 20. Conflict history uses report dates (2026-12-27)
+**Finding.** 74 of the 238 events from 2015 to 2025 (31%) were first reported in a later quarter
+than they happened. Using them in the history right away would leak future information.
+**Decision.** An event enters a regency's history only from the quarter after the earliest
+article that reports it. The target still uses the date the event happened.
+**Also.** Fire lags that would need data from before January 2015 are left missing, not zero.
+
+## 21. Forest and protected-area features (2026-12-27)
+**Forest loss.** Global Forest Watch, 30% canopy threshold. A year's loss is published around
+April of the next year, so quarters 1 and 2 use the loss of two years before, and quarters 3 and
+4 use the loss of the year before.
+**Protected areas.** WDPA, December 2026, terrestrial and coastal areas with a national
+designation. International labels are left out because they mostly repeat national areas, and
+biosphere reserves add large zones where people live and farm.
+**Limitation.** Protected areas are treated as fixed over the whole period. The forest figures
+are today's version of past years, which may differ from what was published at the time.

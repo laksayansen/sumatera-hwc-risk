@@ -92,3 +92,10 @@
 - Data. Deduplication merged 414 events into 247, of which 239 fall in 2015 to 2025 (tiger 130, elephant 84, sun bear 14, crocodile 11)
 - Decision. The checkpoint found 235 positive regency-months, so the panel switches to regency-quarters with 203 positives (decisions.md #17)
 - Done. Added make_audit_sample.py and score_audit.py for the precision audit, with the scoring rule written before the sample was drawn (decisions.md #18)
+- Data. Hand-checked 40 randomly sampled events against their articles. 38 were correct, a precision of 0.95 (95% interval 0.835 to 0.986)
+- Note. Both errors were elephant snare cases, so hunters' snares are the model's main known weakness in this sample. An AI assistant helped apply the codebook to six rows
+- Fix. dedup.py now removes reports that failed the audit and lists other reports of the same incident for review. This removed 3 reports and 1 incident, leaving 246 events and 202 positive regency-quarters (decisions.md #19)
+- Problem. 74 of 238 events were first reported in a later quarter than they happened, which would leak future information into the conflict history
+- Fix. build_panel.py counts an event only from the quarter after it was first reported (decisions.md #20)
+- Data. Protected areas come from 243 national designations. 105 of 151 regencies contain one. Lebong (0.62) and Mukomuko (0.36) have the highest protected shares in Bengkulu, as expected next to Kerinci Seblat
+- Done. Added fire, forest, and protected-area features, using forest loss only after its usual publication date (decisions.md #21), and joined them into data/processed/panel.parquet with 6,644 rows and 17 features
