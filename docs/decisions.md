@@ -185,3 +185,12 @@ environment features only, to show what each group adds. These runs do not affec
 intervals from resampling whole regencies, including the difference from the baseline.
 **Limitation.** The test years hold 26 positive regency-quarters, so the intervals will be wide.
 Recent events may still be unreported, which affects 2025 most.
+
+## 23. Model selected (2026-12-27)
+**Result.** Mean PR-AUC over 2019 to 2023: LightGBM with 7 leaves and 300 rounds 0.169, the
+other LightGBM settings 0.159 to 0.163, logistic regression 0.138, past event rate baseline
+0.148. The share of positive rows is 0.037.
+**Decision.** Following decision #22, lgbm_7x300 is the model scored on the test years.
+**Caution.** The gain over the baseline is small. The model is ahead in 3 of 5 years, and the
+baseline has slightly higher recall at 10 (0.287 against 0.264) and at 20 (0.476 against 0.449).
+Picking the best of five candidates also makes the validation score a little optimistic.

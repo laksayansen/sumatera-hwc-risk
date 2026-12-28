@@ -99,3 +99,8 @@
 - Fix. build_panel.py counts an event only from the quarter after it was first reported (decisions.md #20)
 - Data. Protected areas come from 243 national designations. 105 of 151 regencies contain one. Lebong (0.62) and Mukomuko (0.36) have the highest protected shares in Bengkulu, as expected next to Kerinci Seblat
 - Done. Added fire, forest, and protected-area features, using forest loss only after its usual publication date (decisions.md #21), and joined them into data/processed/panel.parquet with 6,644 rows and 17 features
+
+- Done. Added four exploratory figures. The top 10 regencies hold 43% of all events, led by Langkat (13) and Aceh Timur (12)
+- Decision. Wrote and pushed the modeling plan before any model was run on the real target (decisions.md #22)
+- Data. lgbm_7x300 had the best mean PR-AUC over 2019 to 2023 (0.169 against 0.148 for the past event rate baseline and a base rate of 0.037), but slightly lower recall at 10 and 20 (decisions.md #23)
+- Data. The chosen model scored 0.169 with environment features only and 0.138 with history features only, so the environment features carry most of its signal
