@@ -219,3 +219,15 @@ event rate scored 0.148 and regency size alone 0.125.
 risk better than chance but no better than regency size.
 **Caution.** Province scores rest on 5 to 28 positives each. The high Bengkulu score (0.413 held
 out) comes from 5 positive quarters in Seluma and Mukomuko and is not reported as a finding.
+
+## 27. License evidence added late (2026-12-27)
+**Finding.** Decision #6 and the 2026-11-08 DEVLOG entry say a screenshot of Mongabay's license is
+in docs/, but it was never committed.
+**Fix.** Added two screenshots taken on 2026-12-27.
+- mongabay_license.png is Mongabay's English license page, which names CC BY-ND 4.0
+  (https://news.mongabay.com/copyright/creative-commons/).
+- mongabay_faq.png is Mongabay Indonesia's FAQ, which allows sharing and using its articles with
+  credit to Mongabay.co.id (https://mongabay.co.id/pertanyaan-paling-sering-diajukan/).
+
+**Limitation.** The license page is on the English site and does not name Mongabay Indonesia. Both
+show the terms on 2026-12-27, not on the date the articles were collected.

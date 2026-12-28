@@ -116,3 +116,4 @@
 
 - Done. Rewrote the README around the dataset, the test result, and the limitations
 - Fix. Removed the model's free-text notes from the extraction error reports, because a few named victims from the articles. Also removed them from the Git history, which changed commit ids but not commit dates, messages, or any result
+- Fix. The Mongabay license screenshot mentioned on 2026-11-08 was never committed. Added new ones dated 2026-12-27 (decisions.md #27)
