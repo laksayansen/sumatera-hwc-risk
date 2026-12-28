@@ -108,3 +108,8 @@
 - Data. Final test on 2024 to 2025, run once. PR-AUC 0.057 for the model and 0.067 for the past event rate baseline, with a difference of -0.011 (95% interval -0.043 to 0.014), so the model did not beat the baseline (decisions.md #24)
 - Note. The small validation gain did not carry over to the test years. The model is not changed in response
 - Done. Added transfer.py and explain.py, with the transfer plan pushed before running it (decisions.md #25)
+
+- Data. With each province held out, mean PR-AUC fell from 0.169 to 0.119, about the same as ranking by regency size alone (0.125), so the model does not transfer reliably (decisions.md #26)
+- Data. SHAP shows the model relies most on tree cover in 2000, the share of land within 10 km of protected areas, fires in the past year, and regency size. Conflict history holds 8% of the total
+- Note. All 5 crocodile events in the test years ranked 50th or lower out of 151. The features describe forests, not rivers or coasts
+- Done. Modeling is complete. Next are the dashboard, README, and write-up

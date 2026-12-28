@@ -210,3 +210,12 @@ provinces in earlier years, and score 2019 to 2023 with the same metrics. Compar
 model with the province seen and held out, an environment-only version, the past event rate, and
 regency size alone. The size comparison shows whether the model learned more than "big regencies
 report more events". This describes the model and does not change the choice.
+
+## 26. Transfer check result (2026-12-27)
+**Result.** Mean PR-AUC over 2019 to 2023 was 0.169 with the province seen in training, 0.119
+with it held out, and 0.112 with environment features only and the province held out. The past
+event rate scored 0.148 and regency size alone 0.125.
+**Conclusion.** The model does not transfer reliably. In a province it has not seen, it ranks
+risk better than chance but no better than regency size.
+**Caution.** Province scores rest on 5 to 28 positives each. The high Bengkulu score (0.413 held
+out) comes from 5 positive quarters in Seluma and Mukomuko and is not reported as a finding.
