@@ -104,3 +104,7 @@
 - Decision. Wrote and pushed the modeling plan before any model was run on the real target (decisions.md #22)
 - Data. lgbm_7x300 had the best mean PR-AUC over 2019 to 2023 (0.169 against 0.148 for the past event rate baseline and a base rate of 0.037), but slightly lower recall at 10 and 20 (decisions.md #23)
 - Data. The chosen model scored 0.169 with environment features only and 0.138 with history features only, so the environment features carry most of its signal
+
+- Data. Final test on 2024 to 2025, run once. PR-AUC 0.057 for the model and 0.067 for the past event rate baseline, with a difference of -0.011 (95% interval -0.043 to 0.014), so the model did not beat the baseline (decisions.md #24)
+- Note. The small validation gain did not carry over to the test years. The model is not changed in response
+- Done. Added transfer.py and explain.py, with the transfer plan pushed before running it (decisions.md #25)

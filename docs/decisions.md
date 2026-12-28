@@ -194,3 +194,19 @@ other LightGBM settings 0.159 to 0.163, logistic regression 0.138, past event ra
 **Caution.** The gain over the baseline is small. The model is ahead in 3 of 5 years, and the
 baseline has slightly higher recall at 10 (0.287 against 0.264) and at 20 (0.476 against 0.449).
 Picking the best of five candidates also makes the validation score a little optimistic.
+
+## 24. Test result (2026-12-27)
+**Result.** Scored once on 2024 to 2025 (1,208 rows, 26 positive, base rate 0.022). PR-AUC was
+0.057 for lgbm_7x300 (95% interval 0.029 to 0.118) and 0.067 for the past event rate baseline
+(0.030 to 0.139). The difference was -0.011 (-0.043 to 0.014). Recall at 10 was 0.154 against
+0.296, and recall at 20 was 0.423 against 0.527.
+**Conclusion.** The model did not beat the baseline. Both rank risk better than chance, and the
+PR-AUC difference between them is within the uncertainty of a small test set.
+**Decision.** This is the reported result. The model is not changed after seeing it.
+
+## 25. Transfer check plan (2026-12-27)
+**Written before running it on real labels.** Hold out each province in turn, train on the other
+provinces in earlier years, and score 2019 to 2023 with the same metrics. Compare the chosen
+model with the province seen and held out, an environment-only version, the past event rate, and
+regency size alone. The size comparison shows whether the model learned more than "big regencies
+report more events". This describes the model and does not change the choice.
