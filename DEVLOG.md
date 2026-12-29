@@ -123,3 +123,4 @@
 - Decision. Used a static site on GitHub Pages in place of Streamlit, with geoBoundaries shapes for licensing (decisions.md #28)
 - Data. All 151 regencies matched between GADM and geoBoundaries
 - Fix. Reversed the map color scale so darker means more events or a higher rank, which is what most readers expect
+- Fix. Map colors and hover labels were assigned to the wrong regencies after a click, because the code relied on page order, which changes when a shape is selected. Now each shape uses its own stored index. Checked all 151 regencies against the data after repeated clicks in all three views, with no mismatches. The data and side panel were not affected

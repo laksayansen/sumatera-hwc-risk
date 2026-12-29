@@ -39,8 +39,9 @@ const shown = () => D.events.filter(e => !species || e.s === species);
 function paint() {
   const ev = view === 'e', n = D.regencies.map(() => 0);
   shown().forEach(e => n[e.r]++);
-  document.querySelectorAll('#sum path').forEach((p, i) => {
-    const r = D.regencies[i];
+  document.querySelectorAll('#sum path').forEach(p => {
+    // Use the stored index: the selected shape is moved to the end, so page order changes.
+    const i = +p.dataset.i, r = D.regencies[i];
     p.style.fill = ev ? (n[i] ? pick(COUNT, n[i]) : css('--none')) : view === 'b' && r.z[q] ? css('--none') : pick(RANK, r[view][q]);
     p.classList.toggle('on', i === sel);
     p.firstChild.textContent = `${r.n}, ${r.p}: ` + (ev ? `${n[i]} event${n[i] === 1 ? '' : 's'}` : view === 'b' && r.z[q] ? 'no known history' : `ranked ${Math.round(r[view][q])} of 151`);
