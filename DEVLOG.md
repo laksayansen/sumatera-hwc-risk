@@ -117,3 +117,8 @@
 - Done. Rewrote the README around the dataset, the test result, and the limitations
 - Fix. Removed the model's free-text notes from the extraction error reports, because a few named victims from the articles. Also removed them from the Git history, which changed commit ids but not commit dates, messages, or any result
 - Fix. The Mongabay license screenshot mentioned on 2026-11-08 was never committed. Added new ones dated 2026-12-27 (decisions.md #27)
+
+## 2026-12-29
+- Done. Built the project website, The Neglected Island, with an interactive map, the test result, the limitations, and a personal note. Design direction by me, built with an AI assistant
+- Decision. Used a static site on GitHub Pages in place of Streamlit, with geoBoundaries shapes for licensing (decisions.md #28)
+- Data. All 151 regencies matched between GADM and geoBoundaries

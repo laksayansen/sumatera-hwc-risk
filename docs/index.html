@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The neglected island</title>
+<meta name="claude:search" content="An interactive data story and map of reported human-wildlife conflict in Sumatra from 2015 to 2025. Readers explore regencies on a map, switch between reported events and two risk rankings, and see how a machine learning model compared with a simple baseline. Painting of a green dusk sky over crimson ground with elephants, a stilt house and drifting fireflies. Also a portfolio case study, dashboard or scrollytelling page.">
+<style>
+@font-face{font-family:"Hanken Grotesk";src:url(fonts/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Newsreader;src:url(fonts/newsreader.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Newsreader;src:url(fonts/newsreader-italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+/* Night palette taken from the painting: canopy, moss, mist, firefly, lamp light. One theme on purpose. */
+:root{--soil:#061512;--wine:#0f2e27;--plum:#164638;--line:#2f6050;--ember:#e8f08c;--lamp:#f2dc8c;--cream:#f7f3e1;--soft:#b9cdbd;
+--tiger:#f0803c;--elephant:#bba6e6;--bear:#e3b62e;--croc:#56b4dd;--none:#17382f;
+--sans:"Hanken Grotesk",Arial,sans-serif;--serif:Newsreader,Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px;background:var(--soil)}
+body{color-scheme:dark;margin:0;background:var(--soil);color:var(--cream);font:17px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0;padding:0}ol,ul{list-style:none}
+h2{font:800 clamp(32px,4.4vw,52px)/1.04 var(--sans);letter-spacing:-.025em;max-width:24ch;text-wrap:balance}
+h3{font:700 19px/1.25 var(--sans)}
+a{color:var(--lamp);text-underline-offset:3px}a:hover{color:var(--cream)}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:3px}
+.in{width:min(1240px,100% - 40px);margin-inline:auto;position:relative}
+.lede{font:300 clamp(20px,2vw,25px)/1.38 var(--serif);color:var(--soft);max-width:34em;margin-top:18px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{position:relative;min-height:max(100svh,660px);display:grid;place-items:center;padding:76px 20px 60px;overflow:hidden}
+#top>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 100%;z-index:0}
+#top::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,var(--soil));z-index:0}
+#lines{position:absolute;inset:0;width:100%;height:100%;z-index:0;stroke:var(--cream);stroke-width:1;fill:none;opacity:.17}
+#top nav{position:absolute;top:20px;left:0;right:0;display:flex;justify-content:space-between;gap:20px;padding-inline:max(20px,3.3vw);font-weight:500}
+#top nav a{color:var(--cream);text-decoration:none;padding:10px 0}#top nav a:hover{text-decoration:underline}
+.frame,.key,#top nav,#who{z-index:6}.frame,#who{position:relative}
+.frame{width:min(430px,100%);border:1.5px solid var(--cream);padding:26px 26px 20px;background:rgba(4,26,23,.5);margin-left:7vw}
+.frame h1{font:800 clamp(44px,4.6vw,60px)/.92 var(--sans);letter-spacing:-.04em}
+.frame em{font:italic 300 1.1em/.8 var(--serif);letter-spacing:-.045em}
+.frame p{font:400 22px/1.24 var(--serif);margin:clamp(24px,7vh,74px) 0 24px}
+.frame li a{display:flex;justify-content:space-between;align-items:baseline;min-height:36px;color:var(--cream);text-decoration:none;font:700 22px/36px var(--sans);letter-spacing:-.02em}
+.frame li span{font:400 18px/1 var(--serif);color:var(--cream)}
+.frame li a:hover{color:var(--lamp)}
+.key{position:absolute;right:max(20px,3.3vw);bottom:28px;font-size:15px;color:var(--cream);display:flex;gap:10px;align-items:center}
+.key::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ember);box-shadow:0 0 12px 3px rgba(214,240,108,.6)}
+#embers{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+@media(max-width:900px){.frame{margin-left:0}}
+@media(max-width:640px){#top{place-items:start center;padding-bottom:230px}#top>img{object-position:29% 100%}.frame{padding:20px}.key{left:20px;right:auto}}
+</style>
+<header id="top">
+<img src="dusk.jpg" alt="A painted dusk landscape. A green sky hangs over red ground. Two red elephants leave a dark forest on the left. A stilt house with lit windows stands on the right.">
+<svg id="lines" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 720 1600 180M0 180 1600 720M860 0V1000M0 450H1600M560 0V1000M1160 0V1000"/><circle cx="860" cy="450" r="300"/><circle cx="860" cy="450" r="620"/><ellipse cx="860" cy="450" rx="300" ry="110"/><ellipse cx="860" cy="450" rx="110" ry="300"/></svg>
+<nav aria-label="Site"><a href="#top">Laksa Fadhil Yansen</a><a href="https://github.com/laksayansen/sumatera-hwc-risk">GitHub</a></nav>
+<div class="frame">
+<h1>The<br><em>neglected</em><br>island</h1>
+<p>238 reported conflicts between people and wildlife in Sumatra, 2015 to 2025.</p>
+<ol>
+<li><a href="#map">The map<span>I</span></a></li>
+<li><a href="#animals">The animals<span>II</span></a></li>
+<li><a href="#test">The test<span>III</span></a></li>
+<li><a href="#limits">The limits<span>IV</span></a></li>
+<li><a href="#method">The method<span>V</span></a></li>
+</ol>
+</div>
+<p class="key">Each firefly is one reported event</p>
+</header>
+<canvas id="embers" aria-hidden="true"></canvas>
+<noscript><p class="in">The map and charts on this page need JavaScript.</p></noscript>
+
+<style>
+#map{padding:clamp(48px,7vw,96px) 0;background:linear-gradient(var(--soil),#0a221d 30%)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:30px 0 18px}
+.seg{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:16px;background:#17382f}
+.seg button{border:0;background:none;color:var(--cream);font:600 16px var(--sans);min-height:44px;padding:0 15px;border-radius:12px;cursor:pointer;transition:background .15s}
+.seg button[aria-pressed=true]{background:var(--lamp);color:var(--soil)}
+.seg button:hover:not([aria-pressed=true]){background:#24503f}
+label{font-size:15px;color:var(--soft);display:grid;gap:4px}
+select{font:500 16px var(--sans);color:var(--cream);min-height:52px;padding:0 46px 0 18px;border:0;border-radius:16px;max-width:min(100%,232px);cursor:pointer;-webkit-appearance:none;appearance:none;background:#17382f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23f2dc8c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.5 5.5 5.5 5.5-5.5'/%3E%3C/svg%3E") no-repeat right 18px center}
+select:hover{background-color:#24503f}select option,select optgroup{background:#17382f;color:var(--cream)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:34px;align-items:start}
+#plot{position:relative}
+#sum{display:block;width:100%;height:auto;aspect-ratio:1000/872;background:none}
+#sum path{stroke:#0a221d;stroke-width:1;vector-effect:non-scaling-stroke;cursor:pointer;fill-rule:evenodd}
+#sum path:hover{stroke:var(--cream);stroke-width:1.5}
+#sum path.on{stroke:var(--cream);stroke-width:2.5}
+#legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:var(--soft);margin-top:12px}
+#legend i{display:inline-block;width:22px;height:12px;border-radius:4px;margin-right:7px}
+#say{margin-top:12px;max-width:62ch;color:var(--soft);font-size:16px}
+#zoom{font:600 16px var(--sans);min-height:52px;padding:0 20px;border:0;border-radius:16px;background:#24503f;color:var(--cream);cursor:pointer}#zoom:hover{background:#2f6650}#zoom[aria-pressed=true]{background:var(--lamp);color:var(--soil)}
+#who{border-radius:20px;scrollbar-color:var(--line) transparent;padding:26px;max-height:760px;overflow:auto;background:var(--wine)}
+#who h3{font:800 32px/1.02 var(--sans);letter-spacing:-.025em}
+#who>p{color:var(--soft);margin-top:4px}
+#who dl{display:grid;grid-template-columns:1fr auto;gap:8px 12px;margin:18px 0;padding:14px 0;border-block:1px solid var(--line)}
+#who dt{color:var(--soft)}#who dd{font-weight:700;text-align:right}
+#who li{padding:12px 0;border-bottom:1px solid var(--line)}#who li:last-child{border:0}
+#who li b{display:block}#who li small{font-size:15px;color:var(--soft);display:block}
+#who li a{display:inline-block;padding:5px 14px 5px 0;font-size:15px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}#who{max-height:none}}
+@media(max-width:480px){.seg{width:100%;display:grid}select{max-width:100%}}
+</style>
+<section id="map"><div class="in">
+<h2>Most conflict is reported in a few places</h2>
+<p class="lede">Ten of Sumatra’s 151 regencies hold 43% of all events. Pick a regency to read the stories behind its number.</p>
+<div class="bar">
+<div class="seg" role="group" aria-label="Map view"><button id="v-e" data-v="e" aria-pressed="true">Reported events</button><button id="v-b" data-v="b" aria-pressed="false">Past-conflict ranking</button><button id="v-m" data-v="m" aria-pressed="false">Model ranking</button></div>
+<label id="ql" hidden>Quarter<select id="quarter"></select></label>
+<label id="sl">Animal<select id="species"><option value="">All animals</option><option value="tiger">Tiger</option><option value="elephant">Elephant</option><option value="sun_bear">Sun bear</option><option value="crocodile">Crocodile</option></select></label>
+<label>Regency<select id="regency"></select></label>
+<button id="zoom" class="soft" aria-pressed="false">Zoom to Bengkulu</button>
+</div>
+<div class="grid">
+<div id="plot"><svg id="sum" viewBox="0 0 1000 872" role="img" aria-label="Map of Sumatra by regency. Use the Regency menu to choose one."></svg><div id="legend"></div><p id="say" aria-live="polite">Loading the map</p></div>
+<aside id="who" aria-live="polite" aria-label="Selected regency"></aside>
+</div>
+</div></section>
+
+<style>
+#animals{background:var(--plum);padding:clamp(48px,7vw,96px) 0}
+#kinds{margin-top:38px;display:grid;gap:0}
+.kind{display:grid;grid-template-columns:190px minmax(0,1fr);gap:20px;align-items:end;border-top:1px solid #3d7461;padding:16px 0 12px}
+.kind h3{font-size:22px}.kind strong{display:block;font:800 52px/1 var(--sans);letter-spacing:-.03em}
+.years{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;align-items:end}
+.years div{display:flex;flex-wrap:wrap-reverse;gap:3px;justify-content:center;align-content:flex-start}
+.years i{width:9px;height:9px;border-radius:50%}
+.axis span{text-align:center;font-size:15px;color:var(--soft)}
+#types{display:grid;gap:9px;margin-top:20px}
+.row{display:grid;grid-template-columns:minmax(120px,250px) minmax(0,1fr);gap:14px;align-items:center}
+.row div{display:flex;align-items:center;gap:10px}.row i{height:22px;border-radius:0 5px 5px 0;background:var(--lamp);flex:none}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 56px;margin-top:52px;align-items:start}
+.two p{color:var(--soft)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.kind{grid-template-columns:minmax(0,1fr);gap:8px}.kind>div:first-child{display:flex;gap:12px;align-items:baseline}.kind strong{font-size:34px}.years i{width:6px;height:6px}.years div{gap:2px}.axis span{font-size:13px}.axis>div:first-child{display:none}}
+</style>
+<section id="animals"><div class="in">
+<h2>Tigers and elephants make up nine in ten events</h2>
+<p class="lede">Each dot is one event in the year it happened. The drop in 2025 is probably delay, since many events are first reported months later.</p>
+<div id="kinds"></div>
+<div class="two"><div><h3>What was reported</h3><p>An event can count under more than one heading.</p></div><div id="types"></div></div>
+</div></section>
+
+<style>
+#test{background:var(--cream);color:var(--soil);padding:clamp(48px,7vw,96px) 0}
+#test .lede,#test .two p{color:#3f5a4e}
+#test .two{margin-top:44px;gap:44px 64px}
+.pair{margin-top:20px;display:grid;gap:14px}
+.pair p{font-weight:600;color:var(--soil)!important}
+.pair .b{display:grid;grid-template-columns:128px minmax(0,1fr) 46px;gap:10px;align-items:center;margin-top:6px;font-size:16px}
+.pair .b i{display:block;height:24px;border-radius:0 5px 5px 0;background:#b5c3a6}.pair .b .a{background:#b02f34}.pair .b .m{background:#0b2c24}
+.pair .b b{text-align:right}
+.note{border-top:1.5px solid var(--soil);margin-top:44px;padding-top:18px;max-width:68ch}
+</style>
+<section id="test"><div class="in">
+<h2>A simple ranking matched the machine learning model</h2>
+<p class="lede">I trained a model on forest loss, fires, protected areas and past conflict, then tested it once on 2024 and 2025. Ranking regencies by past conflict alone caught more events.</p>
+<div class="two">
+<div><h3>Share of event regencies caught, 2024 to 2025</h3><div class="pair" id="caught"></div></div>
+<div><h3>Ranking quality in a province the model never saw</h3><p>Mean PR-AUC, 2019 to 2023. Higher is better, and random guessing scores about 0.04.</p><div class="pair" id="transfer"></div></div>
+</div>
+<p class="note">On PR-AUC, the main measure, the model scored 0.057 and past conflict 0.067. With only 26 positive rows in the test, that gap is within the uncertainty (95% interval of the difference, -0.043 to 0.014). Both beat random guessing at 0.022.</p>
+</div></section>
+
+<style>
+#limits{background:var(--wine);padding:clamp(48px,7vw,96px) 0}
+#limits dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:36px}
+#limits dl div{border-top:1px solid var(--line);padding:18px 0 26px}
+#limits dt{font:700 21px/1.25 var(--sans)}#limits dd{color:var(--soft);margin-top:6px}
+@media(max-width:760px){#limits dl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="limits"><div class="in">
+<h2>What this map cannot tell you</h2>
+<p class="lede">This is a study of news reports. It is not a warning system and should not direct patrols on its own.</p>
+<dl>
+<div><dt>Quiet places may be unreported places</dt><dd>Every event comes from one outlet, Mongabay Indonesia. A dark regency on the map may have conflict that never made the news.</dd></div>
+<div><dt>Crocodiles are a blind spot</dt><dd>All five crocodile events in the test years ranked 50th or lower. The model’s features describe forests, not rivers and coasts.</dd></div>
+<div><dt>The numbers are small</dt><dd>Only 202 of 6,644 regency-quarters have an event, so every score carries wide uncertainty.</dd></div>
+<div><dt>Dots do not mark exact places</dt><dd>Events are known by regency. Each dot is placed at random inside its regency.</dd></div>
+</dl>
+</div></section>
+
+<style>
+#why{background:#5c1420;padding:clamp(48px,7vw,96px) 0}
+#why .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:24px 56px}
+#why p{font:300 clamp(22px,2.3vw,30px)/1.36 var(--serif);max-width:32em}#why p+p{margin-top:.8em}
+@media(max-width:760px){#why .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="why"><div class="in">
+<h2>Why I made this</h2>
+<div>
+<p>The scarcity of news and data from regions in western Indonesia reflects how much we still lack in human resources and development. Sumatra is a large island, less urbanized than Java, the country’s favorite child, and it is full of flora and fauna that are yet to be properly cared for.</p>
+<p>I made this project to use the evidence we have to try to predict future conflicts involving some of its wildlife.</p>
+</div>
+</div></section>
+
+<style>
+#method{padding:clamp(48px,7vw,96px) 0 0;background:var(--soil)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:40px}
+.steps li{border-top:1.5px solid var(--cream);padding-top:14px}
+.steps b{display:block;font:800 clamp(38px,4.6vw,58px)/1 var(--sans);letter-spacing:-.035em}
+.steps p{color:var(--soft);margin-top:8px}
+#audit{display:grid;grid-template-columns:repeat(20,14px);gap:7px}
+#audit i{height:14px;border-radius:50%;background:var(--lamp)}#audit .x{background:none;border:2px solid var(--tiger)}
+.go{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:16px;background:var(--cream);color:var(--soil);font-weight:700;text-decoration:none;margin:18px 12px 0 0}.go:hover{background:var(--lamp);color:var(--soil)}
+.go.o{background:#24503f;color:var(--cream)}.go.o:hover{background:#2f6650;color:var(--cream)}
+footer{margin-top:72px;border-top:1px solid var(--line);padding:26px 0 60px;color:var(--soft);font-size:15px}
+footer p{max-width:86ch;margin-top:8px}
+@media(max-width:760px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}#audit{grid-template-columns:repeat(10,14px)}}
+</style>
+<section id="method"><div class="in">
+<h2>How 2,981 articles became 246 events</h2>
+<ol class="steps">
+<li><b>2,981</b><p>articles collected from Mongabay Indonesia</p></li>
+<li><b>1,851</b><p>kept by a keyword filter, then read by a language model using a written codebook</p></li>
+<li><b>414</b><p>reports of conflict with a species, a place and a date</p></li>
+<li><b>246</b><p>unique events after merging reports of the same incident, 238 of them from 2015 to 2025</p></li>
+</ol>
+<div class="two">
+<div><h3>38 of 40 checked events were right</h3><p>I read the articles behind 40 random events by hand. That is 95% precision, with a 95% interval of 84% to 99%. It does not measure how many events were missed.</p></div>
+<div id="audit" role="img" aria-label="40 dots, 38 filled for correct events and 2 hollow for wrong ones"></div>
+</div>
+<a class="go" href="https://github.com/laksayansen/sumatera-hwc-risk">See the code and data</a><a class="go o" href="https://github.com/laksayansen/sumatera-hwc-risk/blob/main/docs/decisions.md">Read the decisions log</a>
+<footer><p>By Laksa Fadhil Yansen, Applied Statistics and CCIT, University of Toronto Mississauga.</p>
+<p>Events are extracted facts from Mongabay Indonesia, with links to each article. Other data comes from NASA FIRMS, Global Forest Watch and Protected Planet (UNEP-WCMC and IUCN). Map boundaries come from geoBoundaries (Statistics Indonesia, World Food Programme and OCHA, 2020), CC BY 3.0 IGO. They are simplified, and three newer regencies are merged into their parents. The painting is an original illustration generated in code.</p></footer>
+</div></section>
+
+<script src="app.js"></script>
+</body>
+</html>

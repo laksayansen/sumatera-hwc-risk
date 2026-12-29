@@ -231,3 +231,12 @@ in docs/, but it was never committed.
 
 **Limitation.** The license page is on the English site and does not name Mongabay Indonesia. Both
 show the terms on 2026-12-27, not on the date the articles were collected.
+
+## 28. Website instead of a Streamlit dashboard (2026-12-29)
+**Decision.** Present the results as a static website on GitHub Pages, served from docs/. It needs
+no server, and the test-year rankings do not change.
+**Boundaries.** The site uses geoBoundaries (Statistics Indonesia, WFP and OCHA, 2020, CC BY 3.0
+IGO), because GADM shapes may not be redistributed. Lakes are left out, and three newer regencies
+are merged into their parents, as in decision #16.
+**Presentation.** The map opens on reported events, not on a risk ranking, and the page says it is
+not a warning system. Dots are placed at random inside each regency, and the page says so.

@@ -5,6 +5,8 @@ there is no open dataset that records where and when. This project builds one fr
 news, then tests whether forest loss, fires and protected areas can predict which regencies will
 report a conflict in the next quarter. Bengkulu, my home province, is the case study.
 
+**[Explore the interactive map: The Neglected Island](https://laksayansen.github.io/sumatera-hwc-risk/)**
+
 ## Findings
 
 - **A new dataset.** 246 unique conflict events extracted from 1,851 news articles with an LLM,
@@ -86,7 +88,7 @@ flowchart LR
   regency's history only after it was reported.
 - Forest loss is used only after its usual publication date.
 - The modeling plan, selection rule and transfer check were committed before they were run on real
-  labels. All 26 choices are in the [decisions log](docs/decisions.md).
+  labels. All major choices are in the [decisions log](docs/decisions.md).
 
 ## Label quality
 
@@ -143,13 +145,16 @@ Then run `build_panel.py`, `fire.py`, `forest.py`, `protected.py` and `assemble.
 | `labels/` | Codebook, hand labels and audit results |
 | `src/` | Collection, labeling, features and modeling code |
 | `reports/` | Scores and figures |
-| `docs/decisions.md` | Every major choice, with the reason and date |
+| `docs/` | The website, and `decisions.md` with every major choice, its reason and date |
 
 ## Data and ethics
 
 Mongabay Indonesia publishes under CC BY-ND 4.0. This repository shares article links and extracted
 facts, never article text or victims' names. Raw GADM and Protected Planet files are not included
 because their terms do not allow redistribution.
+
+The website map uses [geoBoundaries](https://www.geoboundaries.org) (Statistics Indonesia, World Food
+Programme and OCHA, 2020), CC BY 3.0 IGO, simplified.
 
 UNEP-WCMC and IUCN (2026), Protected Planet: The World Database on Protected and Conserved Areas
 (WDPCA) [On-line], December 2026, Cambridge, UK. www.protectedplanet.net
