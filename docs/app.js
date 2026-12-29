@@ -6,8 +6,9 @@ const TYPES = {animal_harmed: 'Animal hurt or killed', incursion_response: 'Anim
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
 const FULL = [0, 0, 1000, 872], BKL = [395, 580, 262, 228.5];
-const COUNT = [[1, '1', '#922b3a'], [3, '2 to 3', '#bd3937'], [6, '4 to 6', '#e25b43'], [9, '7 to 9', '#f8986b'], [99, '10 or more', '#ffdcae']];
-const RANK = [[10, 'Top 10', '#ffdcae'], [20, '11 to 20', '#f8986b'], [50, '21 to 50', '#e25b43'], [100, '51 to 100', '#bd3937'], [151, 'Below 100', '#922b3a']];
+// Darker means more events or a higher rank.
+const COUNT = [[1, '1', '#ffe0b8'], [3, '2 to 3', '#f9b083'], [6, '4 to 6', '#ec6b4b'], [9, '7 to 9', '#c92f33'], [99, '10 or more', '#9a132b']];
+const RANK = [[10, 'Top 10', '#9a132b'], [20, '11 to 20', '#c92f33'], [50, '21 to 50', '#ec6b4b'], [100, '51 to 100', '#f9b083'], [151, 'Below 100', '#ffe0b8']];
 const pick = (scale, n) => scale.find(s => n <= s[0])[2];
 const month = (d, k) => new Date(d + 'T12:00').toLocaleDateString('en-GB', k === 'month' ? {month: 'long', year: 'numeric'} : {day: 'numeric', month: 'long', year: 'numeric'});
 const qname = q => ['January to March', 'April to June', 'July to September', 'October to December'][q[5] - 1] + ' ' + q.slice(0, 4);

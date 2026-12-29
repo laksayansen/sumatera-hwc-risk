@@ -122,3 +122,4 @@
 - Done. Built the project website, The Neglected Island, with an interactive map, the test result, the limitations, and a personal note. Design direction by me, built with an AI assistant
 - Decision. Used a static site on GitHub Pages in place of Streamlit, with geoBoundaries shapes for licensing (decisions.md #28)
 - Data. All 151 regencies matched between GADM and geoBoundaries
+- Fix. Reversed the map color scale so darker means more events or a higher rank, which is what most readers expect
